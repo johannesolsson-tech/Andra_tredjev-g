@@ -1,7 +1,7 @@
 <!doctype html><html lang="sv"><meta charset="utf-8"><title>Lanista Våg-bot</title>
 <style>body{font:16px system-ui;max-width:800px;margin:40px auto;padding:0 20px}input,textarea{box-sizing:border-box;width:100%;padding:10px;margin:6px 0 16px}textarea{height:200px}button{padding:10px 16px}</style>
 <h1>Andra-/tredjevågsboten – bokmärkesgenerator</h1>
-<p>Hämtar klan 2 och visar riktiga felmeddelanden från Railway.</p>
+<p>Hämtar klan 3 och visar riktiga felmeddelanden från Railway.</p>
 <label>Railway URL<input id="url" placeholder="https://din-bot.up.railway.app"></label>
 <label>UPDATE_SECRET<input id="secret" type="password"></label>
 <button id="make">Skapa bokmärke</button>
@@ -11,7 +11,7 @@
 const runner=async function run(c){
  try{
   if(!["lanista.se","www.lanista.se"].includes(location.hostname))throw Error("Öppna lanista.se först.");
-  const r=await fetch("/api/clans/2/members?paginate=false",{credentials:"include"});
+  const r=await fetch("/api/clans/3/members?paginate=false",{credentials:"include"});
   if(!r.ok)throw Error("Lanista medlemslista HTTP "+r.status);
   const data=await r.json();
   const members=Array.isArray(data)?data:(Array.isArray(data?.data)?data.data:Array.isArray(data?.members)?data.members:null);
