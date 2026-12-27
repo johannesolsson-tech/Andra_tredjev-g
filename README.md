@@ -1,6 +1,6 @@
-# Våg-bot – klan 2 och verifierade Railway-svar
+# Våg-bot – klan 3 och verifierade Railway-svar
 
-Bokmärket använder klan 2, visar riktig HTTP-status och bekräftar Discord-uppdatering först när servern svarar OK. Servern har CORS för lanista.se. Vågregler och Discord-format är oförändrade.
+Bokmärket använder klan 3, visar riktig HTTP-status och bekräftar Discord-uppdatering först när servern svarar OK. Servern har CORS för lanista.se. Vågregler och Discord-format är oförändrade.
 
 Efter deploy: skapa ett nytt bokmärke från bookmarklet-generator.html. Ej live-testat.
 
@@ -9,7 +9,7 @@ Efter deploy: skapa ett nytt bokmärke från bookmarklet-generator.html. Ej live
 # Lanista Våg-bot v2
 
 Nyheter:
-- 6 dagars vågfönster via WAVE_WINDOW_DAYS=6.
+- 6 dagars andravågsfönster och 10 dagars tredjevågsfönster.
 - Bonusgrader efter + ignoreras helt vid jämförelsen. Exempel: 45+15 räknas som 45.
 - Med MAX_LEVEL_BEHIND=10 får en grad 45-spelare gränsen 35; grad 35 visas, grad 34 filtreras bort.
 - Andravåg och Tredjevåg jämförs separat.
@@ -20,10 +20,12 @@ Railway Variables:
 DISCORD_TOKEN
 WAVE_CHANNEL_ID
 UPDATE_SECRET
-SEASON_START=2026-08-24
-WAVE_WINDOW_DAYS=6
+SEASON_START=YYYY-MM-DD
+SECOND_WAVE_WINDOW_DAYS=6
+THIRD_WAVE_WINDOW_DAYS=10
 MAX_LEVEL_BEHIND=10
 
+Ange det officiellt bekräftade startdatumet för den aktuella säsongen i Railway (`SEASON_START`, format YYYY-MM-DD). Klanens skapelsedatum är inte nödvändigtvis säsongsstart. `WAVE_WINDOW_DAYS` är ett äldre reservvärde för andravågen; `SECOND_WAVE_WINDOW_DAYS` har företräde.
 
 ## v2.2
 - Varje gladiator renderas som en enda kompakt rad.
@@ -44,7 +46,7 @@ MAX_LEVEL_BEHIND=10
 - Alver räknas i ett eget -10-spann och påverkar inte övriga raser.
 - Alla andra raser räknas tillsammans mot högsta basgrad, med `MAX_LEVEL_BEHIND=10`.
 - Bonusgrader efter `+` ignoreras fortfarande vid filtreringen.
-- Bookmarklet använder `lanista.se` och klan 5.
+- Bookmarklet använder `lanista.se` och klan 3.
 
 
 ## v2.6 – separata vågfönster
